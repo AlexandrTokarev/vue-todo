@@ -1,19 +1,19 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',
-      name: 'todo-list',
+      name: 'home',
       component: () => import('../views/TodoListView.vue'),
     },
     {
       path: '/todo/:id',
-      name: 'todo',
+      name: 'todo-details',
       component: () => import('../views/TodoView.vue'),
     },
   ],
-})
+});
 
-export default router
+export default router;
