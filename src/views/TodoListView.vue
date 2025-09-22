@@ -19,7 +19,7 @@ import Button from '@/components/UIButton/UIButton.vue';
 import Modal from '@/components/UIModal/UIModal.vue';
 import AddTodoForm from '@/components/AddTodoForm/AddTodoForm.vue';
 import TodoItem from '@/components/TodoItem/TodoItem.vue';
-import type { ITodo } from '@/types/todo';
+import type { NewTodo } from '@/types/todo';
 
 const store = useTodoStore();
 
@@ -33,7 +33,7 @@ function handleClickAddTodo() {
   isModalOpen.value = true;
 }
 
-function handleAddTask(data: Omit<ITodo, 'id' | 'createdAt' | 'completedAt' | 'status'>) {
+function handleAddTask(data: NewTodo) {
   store.addTodo(data);
   isModalOpen.value = false;
 }

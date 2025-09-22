@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import Button from '../UIButton/UIButton.vue';
+import type { NewTodo } from '@/types/todo';
 
 const title = ref('');
 const description = ref('');
 const assignee = ref('');
 
 const emit = defineEmits<{
-  (e: 'submit', data: { title: string; description: string; assignee: string | null }): void;
+  (e: 'submit', data: NewTodo): void;
 }>();
 
 const handleSubmit = () => {
@@ -29,7 +30,6 @@ const handleSubmit = () => {
 </script>
 
 <template>
-  <!-- @submit.prevent предотвращает стандартную перезагрузку страницы при отправке формы -->
   <form @submit.prevent="handleSubmit" class="add-todo-form">
     <div class="form-group">
       <label for="title">Название задачи *</label>
@@ -37,7 +37,7 @@ const handleSubmit = () => {
     </div>
     <div class="form-group">
       <label for="description">Описание</label>
-      <textarea id="description" v-model="description" rows="4" placeholder="Добавить детали..."></textarea>
+      <textarea id="description" v-model="description" rows="4" placeholder="Добавить описание..."></textarea>
     </div>
     <div class="form-group">
       <label for="assignee">Исполнитель</label>
@@ -70,6 +70,7 @@ const handleSubmit = () => {
   border: 1px solid #ccc;
   border-radius: 8px;
   font-size: 1rem;
+  resize: none;
 }
 .form-actions {
   margin-top: 1rem;

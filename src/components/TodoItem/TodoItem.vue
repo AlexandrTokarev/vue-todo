@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { type ITodo } from '@/types/todo';
+import { type Todo } from '@/types/todo';
 import Button from '../UIButton/UIButton.vue';
 import TodoStatus from '../TodoStatus/TodoStatus.vue';
 
 const { todo } = defineProps<{
-  todo: ITodo;
+  todo: Todo;
 }>();
 
 const emit = defineEmits<{
@@ -22,7 +22,7 @@ function handleClickDelete() {
     <p>Статус: <TodoStatus :status="todo.status" /></p>
     <div class="todo-item__actions">
       <Button as="link" :to="{ name: 'todo-details', params: { id: todo.id } }">Подробнее</Button>
-      <Button @click="handleClickDelete()" color="red">Удалить</Button>
+      <Button @click="handleClickDelete" color="red">Удалить</Button>
     </div>
   </div>
 </template>

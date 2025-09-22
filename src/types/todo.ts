@@ -4,7 +4,7 @@ export enum TodoStatus {
   DONE = 'done',
 }
 
-export interface ITodo {
+export interface Todo {
   id: string;
   title: string;
   description: string;
@@ -13,3 +13,5 @@ export interface ITodo {
   status: TodoStatus;
   assignee: string | null;
 }
+
+export type NewTodo = Omit<Todo, 'id' | 'createdAt' | 'completedAt' | 'status'>;

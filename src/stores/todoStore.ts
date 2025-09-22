@@ -1,12 +1,12 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
-import type { ITodo } from '@/types/todo';
+import type { Todo } from '@/types/todo';
 import { TodoStatus } from '@/types/todo';
 import { nanoid } from 'nanoid';
 
 export const useTodoStore = defineStore('todo', () => {
   // === STATE ===
-  const todos = ref<Array<ITodo>>([
+  const todos = ref<Array<Todo>>([
     {
       id: nanoid(),
       title: 'Изучить основы Vue 3',
@@ -42,8 +42,8 @@ export const useTodoStore = defineStore('todo', () => {
   });
 
   // === ACTIONS ===
-  function addTodo(task: Omit<ITodo, 'id' | 'createdAt' | 'completedAt' | 'status'>) {
-    const newTodo: ITodo = {
+  function addTodo(task: Omit<Todo, 'id' | 'createdAt' | 'completedAt' | 'status'>) {
+    const newTodo: Todo = {
       id: nanoid(),
       ...task,
       createdAt: new Date(),
